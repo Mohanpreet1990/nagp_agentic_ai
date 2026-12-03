@@ -1,0 +1,9 @@
+[
+  {"item_id": "M01", "name": "Veg Sandwich",    "price": 120, "allergens": ["gluten", "dairy"], "stock": 15},
+  {"item_id": "M02", "name": "Coffee",          "price": 60,  "allergens": ["dairy"],           "stock": 30},
+  {"item_id": "M03", "name": "Masala Omelette", "price": 90,  "allergens": ["egg"],             "stock": 10},
+  {"item_id": "M04", "name": "Poha",            "price": 70,  "allergens": ["peanuts"],         "stock": 12},
+  {"item_id": "M05", "name": "Aloo Paratha",    "price": 100, "allergens": ["gluten", "dairy"], "stock": 0},
+  {"item_id": "M06", "name": "Masala Chai",     "price": 40,  "allergens": ["dairy"],           "stock": 40},
+  {"item_id": "M07", "name": "Fruit Bowl",      "price": 110, "allergens": [],                  "stock": 8}
+]
