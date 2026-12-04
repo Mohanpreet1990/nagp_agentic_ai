@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "order_id": "ORD001",
+    "guest_id": "G001",
+    "room": "305",
+    "items": [
+      {
+        "item_id": "M01",
+        "name": "Veg Sandwich",
+        "quantity": 1,
+        "price": 120,
+        "allergens": [
+          "gluten",
+          "dairy"
+        ]
+      },
+      {
+        "item_id": "M02",
+        "name": "Coffee",
+        "quantity": 1,
+        "price": 60,
+        "allergens": [
+          "dairy"
+        ]
+      }
+    ],
+    "total": 180,
+    "placed_at": "2026-12-03 08:00"
+  }
+]
