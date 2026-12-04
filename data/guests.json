@@ -5,7 +5,8 @@
     "room": "305",
     "check_in_date": "2026-12-01",
     "checkout_date": "2026-12-04",
-    "status": "checked-in"
+    "status": "checked-in",
+    "scheduled_checkout": "2026-12-04 07:00"
   },
   {
     "guest_id": "G002",

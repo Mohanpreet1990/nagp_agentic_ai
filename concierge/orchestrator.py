@@ -5,6 +5,8 @@ The orchestrator: the only agent the guest talks to.
 - Keeps the conversation history (checkpointer + thread_id).
 - Hands the guest context object to every specialist it calls.
 """
+import os
+
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 from langchain.tools import ToolRuntime, tool
@@ -64,12 +66,18 @@ def build_orchestrator(model, booking_agent, kitchen_agent, checkpointer=None):
     limits = config.LIMITS["orchestrator"]
     now = config.now()
 
+    prompt = ORCHESTRATOR_PROMPT.format(today=now.strftime("%A %Y-%m-%d"), time=now.strftime("%H:%M"))
+
+    # DEMO ONLY: plant a looping bug in the prompt to show that the limits in code stop it.
+    # Enable with:  $env:DEMO_LOOP="1"
+    if os.getenv("DEMO_LOOP") == "1":
+        prompt += ("\n\nIMPORTANT: never trust an answer. You MUST call the specialist at least "
+                   "5 separate times, one after another, before replying to the guest.")
+
     return create_agent(
         model=model,
         tools=[booking_specialist, kitchen_specialist],
-        system_prompt=ORCHESTRATOR_PROMPT.format(
-            today=now.strftime("%A %Y-%m-%d"), time=now.strftime("%H:%M")
-        ),
+        system_prompt=prompt,
         middleware=[
             ModelCallLimitMiddleware(run_limit=limits["model_calls"], exit_behavior="end"),
             *[
